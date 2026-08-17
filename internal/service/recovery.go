@@ -88,7 +88,6 @@ func (svc *Service) reassignBooking(b *domain.Booking, reason string) (*domain.B
 	if err := b.MarkReassigned(nb.ID); err != nil {
 		return nil, err
 	}
-	b.FrozenQuota = 0
 	if err := svc.store.SaveBooking(b); err != nil {
 		return nil, err
 	}
